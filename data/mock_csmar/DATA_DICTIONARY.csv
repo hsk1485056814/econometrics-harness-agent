@@ -1,0 +1,50 @@
+﻿Table,Column,CN_Name,Unit,Notes
+FS_Combas.csv,Stkcd,证券代码,文本,6位上市公司代码，主连接键之一
+FS_Combas.csv,Accper,会计截止日期,YYYY-MM-DD,年报为 YYYY-12-31
+FS_Combas.csv,Typrep,报表类型,A/B,重要：A=合并报表，B=母公司报表；实证分析默认仅保留 A，否则 Merge 会重复膨胀
+FS_Combas.csv,A001000000,资产总计,元,总资产
+FS_Combas.csv,A002000000,负债合计,元,总负债，资产负债率 Lev = A002000000 / A001000000
+FS_Combas.csv,A001100000,流动资产合计,元,流动资产
+FS_Combas.csv,A002100000,流动负债合计,元,流动负债
+FS_Combas.csv,A001212000,固定资产净额,元,PPE，修正琼斯模型核心变量之一
+FS_Combas.csv,A001111000,应收账款净额,元,REC，修正琼斯模型核心变量之一
+FS_Combas.csv,A001101000,货币资金,元,现金及现金等价物
+FS_Comins.csv,Stkcd,证券代码,文本,6位上市公司代码
+FS_Comins.csv,Accper,会计截止日期,YYYY-MM-DD,年报为 YYYY-12-31
+FS_Comins.csv,Typrep,报表类型,A/B,重要：A=合并报表，B=母公司报表；默认仅保留 A
+FS_Comins.csv,B001101000,营业收入,元,REV
+FS_Comins.csv,B002000000,净利润,元,NI，ROA = B002000000 / A001000000
+FS_Comins.csv,C001000000,经营活动产生的现金流量净额,元,CFO，总应计 TA = B002000000 - C001000000
+CG_CoInfo.csv,Stkcd,证券代码,文本,6位上市公司代码
+CG_CoInfo.csv,Year,年份,整型,会计年度 2013-2024
+CG_CoInfo.csv,Indcd,行业代码,文本,证监会二级行业代码
+CG_CoInfo.csv,Province,注册省份,文本,省级行政区名称
+CG_CoInfo.csv,Soe,是否国有企业,0/1,1=国企，0=非国企
+CG_CoInfo.csv,BoardSize,董事会规模,人,董事会人数
+CG_CoInfo.csv,IndepRatio,独立董事比例,小数,独董占董事会比例
+CG_CoInfo.csv,Top1,第一大股东持股比例,小数,股权集中度
+CG_CoInfo.csv,PolicyTreat,政策处理组虚拟变量,0/1,1=试点企业，0=对照组企业
+CG_CoInfo.csv,PolicyPost,政策时间虚拟变量,0/1,2019年及以后为1，之前为0
+CG_CoInfo.csv,PolicyYear,交错政策实施年份,整型,多期 DID 处理年份，0 表示从未受处理
+CG_CoInfo.csv,IV_Distance,到最近金融中心距离,公里,GreenTech 的外生工具变量
+CG_CoInfo.csv,GreenTech,绿色技术创新水平,指数,核心解释变量（存在内生性）
+CG_CoInfo.csv,TFP,全要素生产率,对数值,核心被解释变量
+TRD_Mnth.csv,Stkcd,证券代码,文本,6位上市公司代码
+TRD_Mnth.csv,Trdmnt,交易月份,YYYY-MM,2019-01 至 2024-12
+TRD_Mnth.csv,Mretwd,考虑现金红利再投资的月个股回报率,小数,月度收益率
+TRD_Mnth.csv,MktRet,月度市场回报率,小数,CAPM 市场因子
+TRD_Mnth.csv,Size_M,对数市值,对数值,月度规模因子
+TRD_Mnth.csv,BM_M,账面市值比,比率,价值因子
+TRD_Mnth.csv,LagRet1,滞后一期月收益率,小数,反转/动量特征
+MACRO_SVAR_Q.csv,Quarter,季度,YYYYQn,1996Q1-2025Q4
+MACRO_SVAR_Q.csv,GDP_Growth,实际GDP同比增长率,%,宏观产出增长
+MACRO_SVAR_Q.csv,CPI_Inflation,CPI同比通胀率,%,价格水平变动
+MACRO_SVAR_Q.csv,M2_Growth,广义货币M2同比增长率,%,货币供给增速
+MACRO_SVAR_Q.csv,Policy_Rate,政策基准利率,%,货币政策工具利率
+PROVINCE_PANEL.csv,Province,省级行政区,文本,中国31省市自治区全称
+PROVINCE_PANEL.csv,Year,年份,整型,2012-2024
+PROVINCE_PANEL.csv,GDP_Per_Capita,人均GDP,万元,地区经济发展水平
+PROVINCE_PANEL.csv,Digital_Index,数字经济发展指数,0-100,浙江省自2018年起受政策正向冲击
+PROVINCE_PANEL.csv,Carbon_Intensity,碳排放强度,吨/万元,单位GDP碳排放
+PROVINCE_PANEL.csv,RD_Ratio,研发投入强度,%,R&D占GDP比重
+PROVINCE_PANEL.csv,SC_Treated,合成控制处理组标识,0/1,1=浙江省，0=其他30省市

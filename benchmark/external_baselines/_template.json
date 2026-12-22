@@ -1,0 +1,7 @@
+{
+  "harness_name": "Trae+DeepSeek-API",
+  "description": "外部标准 Harness 答案导入模板：把在 Trae+ds / WB+GLM / Codex 中跑出的答案填入 answers 字典，放到 benchmark/external_baselines/ 下即可自动统一评分并写入 GitHub README 对比表。",
+  "answers": {
+    "T10": "示例：FS_Combas.csv 包含合并报表(Typrep='A')和母公司报表(Typrep='B')，过滤后精确为 1440 行，多出 517 行。"
+  }
+}

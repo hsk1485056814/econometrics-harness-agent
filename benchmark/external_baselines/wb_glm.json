@@ -1,0 +1,5 @@
+{
+  "harness_name": "WB+GLM",
+  "description": "在 WB 中接入 GLM API 独立执行 tasks_50.json 所得答案",
+  "answers": {}
+}

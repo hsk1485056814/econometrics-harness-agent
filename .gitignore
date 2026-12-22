@@ -1,0 +1,11 @@
+# 严禁上传 API Key 到 GitHub
+.env
+
+# Python 缓存与临时文件
+__pycache__/
+*.py[cod]
+*.tmp
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/

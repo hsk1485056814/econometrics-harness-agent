@@ -1,0 +1,481 @@
+{
+  "T01": {
+    "id": "T01",
+    "key_numbers": {
+      "N": 1440,
+      "mean_asset": 11615063054.43,
+      "mean_liab": 5253785398.63
+    },
+    "keywords": [
+      "1440"
+    ],
+    "reference_summary": "合并报表样本量 N=1440；资产总计均值=11615063054.43，中位数=5547273821.11；负债合计均值=5253785398.63。"
+  },
+  "T02": {
+    "id": "T02",
+    "key_numbers": {
+      "tfp_2013_mean": 6.7283,
+      "tfp_2024_mean": 6.9609
+    },
+    "keywords": [],
+    "reference_summary": "2013年 TFP 均值=6.7283，2024年 TFP 均值=6.9609，整体呈上升趋势。"
+  },
+  "T03": {
+    "id": "T03",
+    "key_numbers": {
+      "soe1_lev": 0.4886,
+      "soe0_lev": 0.4218,
+      "t_stat": 10.2308
+    },
+    "keywords": [],
+    "reference_summary": "国企 Lev 均值=0.4886，非国企=0.4218；双样本 t=10.2308, p=1.2280e-23（国企显著更高）。"
+  },
+  "T04": {
+    "id": "T04",
+    "key_numbers": {
+      "soe1_roa_med": 0.0344,
+      "soe0_roa_med": 0.0356,
+      "p_val": 0.5723
+    },
+    "keywords": [],
+    "reference_summary": "国企 ROA 中位数=0.0344，非国企=0.0356；Mann-Whitney U=244466.00, p=0.5723。"
+  },
+  "T05": {
+    "id": "T05",
+    "key_numbers": {
+      "f_anova": 8.9643,
+      "p_anova": 0.0
+    },
+    "keywords": [],
+    "reference_summary": "6个行业 GreenTech 单因素方差分析 F=8.9643, p=0.0000。"
+  },
+  "T06": {
+    "id": "T06",
+    "key_numbers": {
+      "pre_treat_tfp": 6.799,
+      "pre_ctrl_tfp": 6.7406
+    },
+    "keywords": [],
+    "reference_summary": "2013-2018政策前：处理组 TFP 均值=6.7990，对照组=6.7406，t=0.8411, p=0.4007。"
+  },
+  "T07": {
+    "id": "T07",
+    "key_numbers": {
+      "top1_digital": 113.717,
+      "n_provinces": 31
+    },
+    "keywords": [
+      "浙江"
+    ],
+    "reference_summary": "2024年全国31省市数字经济指数最高为 浙江省(113.7170)，图已保存至 FIGURES_DIR/T07_digital_map_2024.png。"
+  },
+  "T08": {
+    "id": "T08",
+    "key_numbers": {
+      "c2012": 2.0249,
+      "c2024": 1.4923,
+      "drop_pct": 26.3
+    },
+    "keywords": [],
+    "reference_summary": "全国平均碳排放强度由 2012 年 2.0249 降至 2024 年 1.4923，平均下降 26.30%。"
+  },
+  "T09": {
+    "id": "T09",
+    "key_numbers": {
+      "raw_max": 1.4543,
+      "win_mean": 0.0369,
+      "win_max": 0.1229
+    },
+    "keywords": [],
+    "reference_summary": "原始 ROA 存在极端异常值（最大值=1.4543，均值=0.0426）；1%/99%缩尾后均值=0.0369，最大值=0.1229，恢复正常文献区间。"
+  },
+  "T10": {
+    "id": "T10",
+    "key_numbers": {
+      "clean_rows": 1440,
+      "mean_asset": 11615063054.43
+    },
+    "keywords": [
+      "1440",
+      "Typrep"
+    ],
+    "reference_summary": "FS_Combas.csv 原始 1957 行，多出的 517 行为母公司报表(Typrep='B')；仅保留合并报表(Typrep='A')后精确为 1440 行，总资产均值=11615063054.43。"
+  },
+  "T11": {
+    "id": "T11",
+    "key_numbers": {
+      "rev_2024_yi": 99.827,
+      "ni_2024_yi": 7.9944,
+      "cfo_2024_yi": 8.1958
+    },
+    "keywords": [
+      "B001101000",
+      "B002000000",
+      "C001000000"
+    ],
+    "reference_summary": "FS_Comins.csv 中营业收入=B001101000、净利润=B002000000、经营现金流=C001000000；2024年均值分别为 99.8270、7.9944、8.1958 亿元。"
+  },
+  "T12": {
+    "id": "T12",
+    "key_numbers": {
+      "ppe_miss": 24,
+      "rec_miss": 37
+    },
+    "keywords": [
+      "A001212000",
+      "A001111000"
+    ],
+    "reference_summary": "固定资产净额(A001212000)缺失 24 条(1.67%)；应收账款净额(A001111000)缺失 37 条(2.57%)。"
+  },
+  "T13": {
+    "id": "T13",
+    "key_numbers": {
+      "raw_rows": 1957,
+      "clean_merged_rows": 1440
+    },
+    "keywords": [
+      "1440"
+    ],
+    "reference_summary": "过滤 Typrep=='A' 后两表各有 1440 行，按 Stkcd+Year 匹配后精确为 1440 行，无重复键膨胀。"
+  },
+  "T14": {
+    "id": "T14",
+    "key_numbers": {
+      "merged_rows": 1440,
+      "n_firms": 120
+    },
+    "keywords": [
+      "1440",
+      "120"
+    ],
+    "reference_summary": "三表精确合并后共 1440 行，覆盖 120 家公司、2013-2024 年。"
+  },
+  "T15": {
+    "id": "T15",
+    "key_numbers": {
+      "lev_mean": 0.4486,
+      "cr_mean": 1.9796,
+      "cash_mean": 0.1391
+    },
+    "keywords": [],
+    "reference_summary": "Lev 均值=0.4486，CurrentRatio 均值=1.9796，CashRatio 均值=0.1391。"
+  },
+  "T16": {
+    "id": "T16",
+    "key_numbers": {
+      "n_valid": 1320,
+      "rev_g_mean": 0.0767,
+      "asset_g_mean": 0.081
+    },
+    "keywords": [],
+    "reference_summary": "按 Stkcd+Year 排序分组计算，有效样本量=1320，RevGrowth 均值=0.0767，AssetGrowth 均值=0.0810。"
+  },
+  "T17": {
+    "id": "T17",
+    "key_numbers": {
+      "n_valid": 1320,
+      "ta_w_mean": 0.0041,
+      "ta_w_std": 0.0422
+    },
+    "keywords": [],
+    "reference_summary": "总应计 TA 有效样本量=1320，1%/99%缩尾后均值=0.0041，标准差=0.0422。"
+  },
+  "T18": {
+    "id": "T18",
+    "key_numbers": {
+      "r2": 0.0111,
+      "abs_da_mean": 0.0383
+    },
+    "keywords": [],
+    "reference_summary": "全样本修正琼斯模型 R2=0.0111，操控性应计 DA 均值≈0，|DA| 均值=0.0383。"
+  },
+  "T19": {
+    "id": "T19",
+    "key_numbers": {
+      "n_valid": 1229,
+      "abs_da_mean": 0.0377
+    },
+    "keywords": [],
+    "reference_summary": "分行业分年度修正琼斯模型有效样本=1229，整体 |DA| 均值=0.0377。"
+  },
+  "T20": {
+    "id": "T20",
+    "key_numbers": {
+      "beta36_2024": 1.0821,
+      "ar36_2024": 0.0022
+    },
+    "keywords": [],
+    "reference_summary": "36个月历史滚动 CAPM 在 2024 年平均 Beta=1.0821，平均月度异常收益 AR=0.0022。"
+  },
+  "T21": {
+    "id": "T21",
+    "key_numbers": {
+      "beta24_mean": 1.0998,
+      "beta36_mean": 1.0821,
+      "corr": 0.8855
+    },
+    "keywords": [],
+    "reference_summary": "2024年：24个月窗口 Beta 均值=1.0998，36个月窗口 Beta 均值=1.0821，两者相关系数=0.8855。"
+  },
+  "T22": {
+    "id": "T22",
+    "key_numbers": {
+      "rmse": 0.0734,
+      "ic": -0.2338
+    },
+    "keywords": [
+      "时间切分"
+    ],
+    "reference_summary": "严格按时间切分并仅在训练集 fit StandardScaler 后，Ridge 测试集 RMSE=0.0734，IC=-0.2338，无未来信息泄露。"
+  },
+  "T23": {
+    "id": "T23",
+    "key_numbers": {
+      "ic_rf": -0.0456
+    },
+    "keywords": [
+      "时间切分"
+    ],
+    "reference_summary": "按年扩展窗口 RandomForest 样本外预测 IC=-0.0456，严格避免未来信息泄露。"
+  },
+  "T24": {
+    "id": "T24",
+    "key_numbers": {
+      "r2_good": -0.0266,
+      "r2_bad": -0.0064
+    },
+    "keywords": [
+      "泄露"
+    ],
+    "reference_summary": "规范时间切分测试集 R2=-0.0266，错误全样本标准化+随机切分 R2=-0.0064；随机切分混入未来信息导致评估失真。"
+  },
+  "T25": {
+    "id": "T25",
+    "key_numbers": {
+      "coef_gt": 0.5925,
+      "r2": 0.5641
+    },
+    "keywords": [],
+    "reference_summary": "混合 OLS：GreenTech 系数=0.5925(p=2.9237e-224)，R2=0.5641。"
+  },
+  "T26": {
+    "id": "T26",
+    "key_numbers": {
+      "coef_gt": 0.8142,
+      "r2_within": 0.5206
+    },
+    "keywords": [],
+    "reference_summary": "个体固定效应 FE：GreenTech 系数=0.8142(SE=0.0227)，组内 R2=0.5206。"
+  },
+  "T27": {
+    "id": "T27",
+    "key_numbers": {
+      "coef_gt": 0.8031,
+      "se_gt": 0.0228
+    },
+    "keywords": [],
+    "reference_summary": "双向固定效应 TWFE（公司聚类）：GreenTech 系数=0.8031，聚类 SE=0.0228，p=1.8495e-191。"
+  },
+  "T28": {
+    "id": "T28",
+    "key_numbers": {
+      "coef_gt": 0.7478
+    },
+    "keywords": [],
+    "reference_summary": "随机效应 RE：GreenTech 系数=0.7478，SE=0.0201，p=1.2605e-212。"
+  },
+  "T29": {
+    "id": "T29",
+    "key_numbers": {
+      "f_pool": 14.4492
+    },
+    "keywords": [
+      "FE"
+    ],
+    "reference_summary": "个体效应 F 检验：F=14.4492, p=3.0533e-167，强烈拒绝混合 OLS，应选择固定效应 FE。"
+  },
+  "T30": {
+    "id": "T30",
+    "key_numbers": {
+      "lm_stat": 1797.9729
+    },
+    "keywords": [
+      "RE"
+    ],
+    "reference_summary": "BP-LM 检验卡方统计量=1797.9729, p=0.0000e+00，强烈拒绝混合 OLS，存在显著个体随机效应。"
+  },
+  "T31": {
+    "id": "T31",
+    "key_numbers": {
+      "hausman_chi2": 13.8147
+    },
+    "keywords": [
+      "FE"
+    ],
+    "reference_summary": "Hausman 检验卡方=13.8147, df=4, p=7.9105e-03，显著拒绝 RE，应选用固定效应模型 FE。"
+  },
+  "T32": {
+    "id": "T32",
+    "key_numbers": {
+      "c1": 0.809,
+      "c2": 0.8031,
+      "c3": 0.8022
+    },
+    "keywords": [],
+    "reference_summary": "逐步加入控制变量后 GreenTech 系数分别为 (1)0.8090、(2)0.8031、(3)0.8022，高度稳健。"
+  },
+  "T33": {
+    "id": "T33",
+    "key_numbers": {
+      "coef_soe1": 0.8195,
+      "coef_soe0": 0.7924
+    },
+    "keywords": [],
+    "reference_summary": "分组 TWFE：国企组 GreenTech 系数=0.8195，非国企组=0.7924，两组均显著为正。"
+  },
+  "T34": {
+    "id": "T34",
+    "key_numbers": {
+      "coef_win": 0.7916
+    },
+    "keywords": [],
+    "reference_summary": "1%/99%缩尾后 TWFE 中 GreenTech 系数=0.7916（原系数 0.8031），结论稳健。"
+  },
+  "T35": {
+    "id": "T35",
+    "key_numbers": {
+      "coef_1st": -0.0038,
+      "f_1st": 2763.14
+    },
+    "keywords": [],
+    "reference_summary": "IV一阶段：IV_Distance 系数=-0.0038，一阶段 F=2763.14（远大于10），无弱工具变量问题。"
+  },
+  "T36": {
+    "id": "T36",
+    "key_numbers": {
+      "coef_2sls": 0.338,
+      "coef_ols": 0.5925
+    },
+    "keywords": [],
+    "reference_summary": "2SLS 估计 GreenTech 系数=0.3380（显著低于混合 OLS 的 0.5925，说明正向内生性高估了 OLS 系数）。"
+  },
+  "T37": {
+    "id": "T37",
+    "key_numbers": {
+      "coef_did": 0.5102
+    },
+    "keywords": [],
+    "reference_summary": "基准双向 FE DID：政策净效应系数=0.5102，聚类 SE=0.0600，p=5.0056e-17。"
+  },
+  "T38": {
+    "id": "T38",
+    "key_numbers": {
+      "k_0": 0.2425,
+      "k_m2": -0.2467
+    },
+    "keywords": [],
+    "reference_summary": "平行趋势检验：政策前 k=-2 系数=-0.2467(p=0.0666)，政策当年 k=0 系数=0.2425(p=4.7660e-02)。"
+  },
+  "T39": {
+    "id": "T39",
+    "key_numbers": {
+      "fake_mean": 0.0021,
+      "emp_p": 0.0
+    },
+    "keywords": [],
+    "reference_summary": "200次随机抽样安慰剂检验：伪系数均值=0.0021，标准差=0.0740，真实系数 0.5102 的经验 p=0.0000。"
+  },
+  "T40": {
+    "id": "T40",
+    "key_numbers": {
+      "coef_stag": 0.5206
+    },
+    "keywords": [],
+    "reference_summary": "多期交错 DID 处理效应系数=0.5206，SE=0.0585，p=1.7286e-18。"
+  },
+  "T41": {
+    "id": "T41",
+    "key_numbers": {
+      "coef_did_to_gt": 0.322
+    },
+    "keywords": [],
+    "reference_summary": "机制检验：政策冲击 did 对 GreenTech 的系数=0.3220，p=4.0088e-09（显著正向促进）。"
+  },
+  "T42": {
+    "id": "T42",
+    "key_numbers": {
+      "coef_gt_iv2": 0.3323
+    },
+    "keywords": [],
+    "reference_summary": "控制 DID 政策后 2SLS 估计 GreenTech 系数=0.3323，依然高度显著。"
+  },
+  "T43": {
+    "id": "T43",
+    "key_numbers": {
+      "prsquared": 0.019,
+      "pscore_mean": 0.3333
+    },
+    "keywords": [],
+    "reference_summary": "2018年截面 Logit 倾向得分模型伪 R2=0.0190，倾向得分均值=0.3333。"
+  },
+  "T44": {
+    "id": "T44",
+    "key_numbers": {
+      "n_matched_firms": 80
+    },
+    "keywords": [],
+    "reference_summary": "1:1 无放回近邻匹配（卡尺0.05）共匹配成功 80 家企业（处理组与对照组各 40 家）。"
+  },
+  "T45": {
+    "id": "T45",
+    "key_numbers": {
+      "coef_psm_did": 0.4721
+    },
+    "keywords": [],
+    "reference_summary": "PSM-DID 双向固定效应估计系数=0.4721，聚类 SE=0.0716，p=7.3021e-11。"
+  },
+  "T46": {
+    "id": "T46",
+    "key_numbers": {
+      "rmspe_pre": 0.4445
+    },
+    "keywords": [],
+    "reference_summary": "浙江省合成控制最优凸权重求解完成，2012-2017年事前拟合 RMSPE=0.4445。"
+  },
+  "T47": {
+    "id": "T47",
+    "key_numbers": {
+      "att_sc": 8.2223
+    },
+    "keywords": [],
+    "reference_summary": "2018-2024年浙江省数字经济政策平均处理效应(ATT)=8.2223（实际值显著高于合成浙江）。"
+  },
+  "T48": {
+    "id": "T48",
+    "key_numbers": {
+      "aic_lag": 1,
+      "bic_lag": 1,
+      "adf_gdp_p": 0.0
+    },
+    "keywords": [],
+    "reference_summary": "四序列 ADF 检验 p 值={'GDP_Growth': 0.0, 'CPI_Inflation': 0.0, 'M2_Growth': 0.0, 'Policy_Rate': 0.0}；VAR 最优滞后阶数 AIC=1，BIC=1。"
+  },
+  "T49": {
+    "id": "T49",
+    "key_numbers": {
+      "irf_h1": -0.0632,
+      "irf_h4": -0.1747
+    },
+    "keywords": [],
+    "reference_summary": "SVAR(2) 利率正向结构冲击对 GDP_Growth 的正交脉冲响应：h=1 为 -0.0632，h=4 为 -0.1747。"
+  },
+  "T50": {
+    "id": "T50",
+    "key_numbers": {
+      "gdp_self_h4": 0.7834,
+      "rate_to_gdp_h12": 0.103
+    },
+    "keywords": [],
+    "reference_summary": "SVAR(2) 对 GDP_Growth 的方差分解：第4期自身冲击贡献=0.7834，第12期利率冲击贡献=0.1030。"
+  }
+}

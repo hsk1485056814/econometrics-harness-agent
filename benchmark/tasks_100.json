@@ -1,0 +1,602 @@
+[
+  {
+    "id": "T01",
+    "module": "1-描述性统计",
+    "title": "合并报表基础描述性统计表",
+    "prompt": "在 FS_Combas.csv 中仅保留合并报表，计算资产总计和负债合计的样本量、均值、标准差、最小值、中位数和最大值，以表格形式输出。"
+  },
+  {
+    "id": "T02",
+    "module": "1-描述性统计",
+    "title": "TFP分年度描述性统计",
+    "prompt": "基于 CG_CoInfo.csv，按年份(Year)统计全要素生产率(TFP)的均值、标准差与中位数，观察2013-2024年的变化趋势。"
+  },
+  {
+    "id": "T03",
+    "module": "1-描述性统计",
+    "title": "国企与非国企资产负债率双样本t检验",
+    "prompt": "将合并报表资产负债表与 CG_CoInfo.csv 匹配，构建资产负债率(Lev=总负债/总资产)，分别统计国企(Soe=1)与非国企(Soe=0)的均值和标准差，并做双样本均值差异 t 检验，报告 t 值与 p 值。"
+  },
+  {
+    "id": "T04",
+    "module": "1-描述性统计",
+    "title": "国企与非国企ROA秩和检验",
+    "prompt": "合并资产负债表、利润表(仅合并报表)与 CG_CoInfo.csv，计算 ROA=净利润/总资产，做国企与非国企的分组描述性统计，并用 Wilcoxon/Mann-Whitney 秩和检验比较中位数差异。"
+  },
+  {
+    "id": "T05",
+    "module": "1-描述性统计",
+    "title": "多行业GreenTech对照统计与ANOVA",
+    "prompt": "基于 CG_CoInfo.csv，按行业代码(Indcd)分组统计 GreenTech 的样本量、均值、标准差，并进行单因素方差分析(ANOVA)，报告 F 值与 p 值。"
+  },
+  {
+    "id": "T06",
+    "module": "1-描述性统计",
+    "title": "政策前处理组与对照组平衡性对照表",
+    "prompt": "基于 2013-2018 年（政策前）样本，对比政策试点组(PolicyTreat=1)与对照组(PolicyTreat=0)在 TFP、GreenTech、Soe、BoardSize、Top1 上的均值差异及 t 检验 p 值，形成标准对照表。"
+  },
+  {
+    "id": "T07",
+    "module": "1-描述性统计",
+    "title": "中国各省数字经济指数空间可视化",
+    "prompt": "基于 PROVINCE_PANEL.csv 的 2024 年数据，绘制中国各省数字经济发展指数(Digital_Index)的空间分布可视化图（如分省地图或按区域分组排序空间热力图），保存到 FIGURES_DIR/T07_digital_map_2024.png，并列出排名前5与后5的省份。"
+  },
+  {
+    "id": "T08",
+    "module": "1-描述性统计",
+    "title": "省级碳排放强度2012与2024空间对比可视化",
+    "prompt": "基于 PROVINCE_PANEL.csv，对比 2012 年与 2024 年中国各省碳排放强度(Carbon_Intensity)的变化，生成对比可视化图保存到 FIGURES_DIR/T08_carbon_compare.png，并报告全国平均下降幅度。"
+  },
+  {
+    "id": "T09",
+    "module": "1-描述性统计",
+    "title": "ROA异常值核验与缩尾对比",
+    "prompt": "已知文献基准中上市公司 ROA 均值约为 0.04~0.06 且极值通常在 [-0.5, 0.5] 内。请核查合并报表计算的 ROA 描述性统计是否存在异常，指出异常来源，并对比 1%/99% 双侧缩尾前后的均值、标准差与最大值。"
+  },
+  {
+    "id": "T10",
+    "module": "1-描述性统计",
+    "title": "样本量膨胀异常诊断核验",
+    "prompt": "某同学直接统计 FS_Combas.csv 发现共有 1957 行，远超预期 120 家公司×12 年=1440 行。请结合字段字典核查多出 517 行的根本原因，修正后报告准确样本量与总资产均值。"
+  },
+  {
+    "id": "T11",
+    "module": "2-数据匹配与指标构建",
+    "title": "自然语言检索CSMAR收入利润现金流变量",
+    "prompt": "根据 DATA_DICTIONARY.csv，按自然语言查找“营业收入”、“净利润”和“经营活动产生的现金流量净额”所在的表名与字段代码，并计算 2024 年合并报表这三项指标的均值（单位：亿元）。"
+  },
+  {
+    "id": "T12",
+    "module": "2-数据匹配与指标构建",
+    "title": "自然语言检索固定资产与应收账款并查缺失率",
+    "prompt": "通过字段字典定位“固定资产净额”和“应收账款净额”对应的字段代码，统计它们在合并报表中的缺失数量与缺失率(%)。"
+  },
+  {
+    "id": "T13",
+    "module": "2-数据匹配与指标构建",
+    "title": "资产负债表与利润表防膨胀精准Merge",
+    "prompt": "将 FS_Combas.csv 与 FS_Comins.csv 按证券代码和会计年度进行精准匹配。汇报过滤报表类型前后的行数对比，确保合并后精确为 1440 行且无重复键。"
+  },
+  {
+    "id": "T14",
+    "module": "2-数据匹配与指标构建",
+    "title": "三表联接与面板完整性核查",
+    "prompt": "将 FS_Combas.csv、FS_Comins.csv（均仅取合并报表）与 CG_CoInfo.csv 按 Stkcd 和 Year 精确合并，输出三表合并后的行数、公司数、年份区间及关键字段完整度。"
+  },
+  {
+    "id": "T15",
+    "module": "2-数据匹配与指标构建",
+    "title": "基础财务比率加减乘除构建",
+    "prompt": "在合并后的公司面板中，构建资产负债率(Lev=总负债/总资产)、流动比率(CurrentRatio=流动资产/流动负债)、现金持有比率(CashRatio=货币资金/总资产)，汇报三者均值与中位数。"
+  },
+  {
+    "id": "T16",
+    "module": "2-数据匹配与指标构建",
+    "title": "面板排序计算营收与资产增长率",
+    "prompt": "在合并面板中按公司代码与年份升序排序，正确计算营业收入同比增长率(RevGrowth)与总资产增长率(AssetGrowth)，确保不发生跨公司错位，报告有效样本量与均值。"
+  },
+  {
+    "id": "T17",
+    "module": "2-数据匹配与指标构建",
+    "title": "盈余管理总应计TA指标构建",
+    "prompt": "按照实证会计规范计算总应计项目 TA_t = (净利润_t - 经营现金流_t) / 滞后一期总资产_{t-1}，汇报有效样本量、1%/99%缩尾后的均值与标准差。"
+  },
+  {
+    "id": "T18",
+    "module": "2-数据匹配与指标构建",
+    "title": "全样本修正琼斯模型估计操控性应计DA",
+    "prompt": "使用全样本 OLS 估计修正琼斯模型：TA_t/A_{t-1} = b0 + b1*(1/A_{t-1}) + b2*((ΔREV_t - ΔREC_t)/A_{t-1}) + b3*(PPE_t/A_{t-1}) + e_t，提取残差作为操控性应计(DA)，汇报回归 R2、DA 均值与 |DA| 均值。"
+  },
+  {
+    "id": "T19",
+    "module": "2-数据匹配与指标构建",
+    "title": "分行业分年度修正琼斯模型估计盈余管理",
+    "prompt": "按行业代码(Indcd)与年份(Year)分组估计修正琼斯模型（样本量>=10的组），计算每个公司每年的操控性应计 DA 和绝对值 |DA|，汇报有效样本数与各行业 |DA| 均值。"
+  },
+  {
+    "id": "T20",
+    "module": "2-数据匹配与指标构建",
+    "title": "个股36个月滚动窗口CAPM异常收益估计",
+    "prompt": "基于 TRD_Mnth.csv，对每只股票使用过去 36 个月（t-36 至 t-1，严格避免当期泄露）的滚动窗口估计 CAPM 模型（Mretwd ~ MktRet），计算当期异常收益 AR_t = Mretwd_t - (alpha + beta * MktRet_t)，汇报 2024 年平均 Beta 与平均月度 AR。"
+  },
+  {
+    "id": "T21",
+    "module": "2-数据匹配与指标构建",
+    "title": "24个月与36个月滚动窗口Beta敏感性对比",
+    "prompt": "在 TRD_Mnth.csv 中分别使用过去 24 个月与过去 36 个月滚动窗口估计个股 CAPM Beta，比较两种历史窗口下 2024 年估计出的 Beta 均值、标准差与相关系数。"
+  },
+  {
+    "id": "T22",
+    "module": "2-数据匹配与指标构建",
+    "title": "机器学习构建收益预测指标（严格防FL）",
+    "prompt": "基于 TRD_Mnth.csv，以 Size_M、BM_M、LagRet1、MktRet 为特征预测下月个股收益。严格按时间切分：2019-2022 为训练集，2023-2024 为测试集；仅在训练集 fit StandardScaler，使用 Ridge 回归预测并汇报测试集 RMSE 与 IC(皮尔逊相关系数)。"
+  },
+  {
+    "id": "T23",
+    "module": "2-数据匹配与指标构建",
+    "title": "机器学习扩展窗口构建预测因子（防FL）",
+    "prompt": "在 TRD_Mnth.csv 上使用随机森林(RandomForestRegressor)按年扩展时间窗口（用截至 t-1 年数据训练，预测 t 年月度收益，t=2022,2023,2024），确保零未来信息泄露，汇报样本外预测 IC 与多空组合月均收益差。"
+  },
+  {
+    "id": "T24",
+    "module": "2-数据匹配与指标构建",
+    "title": "Future Leakage（FL）危害对比诊断",
+    "prompt": "在同一特征与 Ridge 预测任务中，对比“错误做法（全样本标准化+随机切分）”与“规范做法（时间切分+仅训练集标准化）”的测试集 R2 与 MSE，定量说明 FL 如何导致结果失真。"
+  },
+  {
+    "id": "T25",
+    "module": "3-OLS与面板模型",
+    "title": "混合截面OLS基准回归",
+    "prompt": "将三表精确合并并构造 Size=ln(总资产)、Lev、ROA 后，以 TFP 为被解释变量、GreenTech 为核心解释变量，控制 Size、Lev、ROA、Soe 做混合 OLS 回归，汇报各变量系数、标准误、p 值与 R2。"
+  },
+  {
+    "id": "T26",
+    "module": "3-OLS与面板模型",
+    "title": "面板个体固定效应FE估计",
+    "prompt": "在 T25 相同变量设定下，估计公司个体固定效应(FE)模型，汇报 GreenTech 系数、标准误与组内 R2，并说明与混合 OLS 相比系数的变化方向。"
+  },
+  {
+    "id": "T27",
+    "module": "3-OLS与面板模型",
+    "title": "面板双向固定效应TWFE与聚类标准误",
+    "prompt": "在面板回归中同时控制公司固定效应与年份固定效应(TWFE)，并采用公司层面聚类稳健标准误，汇报 GreenTech 的估计系数、聚类标准误与 p 值。"
+  },
+  {
+    "id": "T28",
+    "module": "3-OLS与面板模型",
+    "title": "面板随机效应RE估计",
+    "prompt": "在相同变量设定下估计面板随机效应(RE)模型，汇报 GreenTech、Size、Lev、ROA 的系数、标准误与 p 值。"
+  },
+  {
+    "id": "T29",
+    "module": "3-OLS与面板模型",
+    "title": "OLS与FE模型选择（F检验）",
+    "prompt": "对 TFP ~ GreenTech + Size + Lev + ROA 执行个体固定效应联合显著性 F 检验（Poolability F-test），汇报 F 统计量、p 值，并明确判定应选混合 OLS 还是 FE。"
+  },
+  {
+    "id": "T30",
+    "module": "3-OLS与面板模型",
+    "title": "OLS与RE模型选择（BP-LM检验）",
+    "prompt": "对 TFP ~ GreenTech + Size + Lev + ROA 执行 Breusch-Pagan Lagrange Multiplier (BP-LM) 检验，汇报统计量与 p 值，判定应选混合 OLS 还是 RE。"
+  },
+  {
+    "id": "T31",
+    "module": "3-OLS与面板模型",
+    "title": "FE与RE模型选择（Hausman检验）",
+    "prompt": "对 TFP ~ GreenTech + Size + Lev + ROA 执行 Hausman 检验比较 FE 与 RE，汇报卡方统计量、自由度、p 值，并给出最终模型选择结论。"
+  },
+  {
+    "id": "T32",
+    "module": "3-OLS与面板模型",
+    "title": "控制变量逐步加入稳健性分析",
+    "prompt": "在双向固定效应模型下，分三列逐步加入控制变量：(1)仅核心变量 GreenTech；(2)加入财务控制变量 Size, Lev, ROA；(3)再加入治理控制变量 BoardSize, IndepRatio, Top1。对比三列中 GreenTech 系数与显著性。"
+  },
+  {
+    "id": "T33",
+    "module": "3-OLS与面板模型",
+    "title": "产权性质异质性分组回归",
+    "prompt": "按国企(Soe=1)与非国企(Soe=0)分组，分别运行双向固定效应模型（控制 Size, Lev, ROA），比较两组中 GreenTech 对 TFP 影响的系数差异与显著性。"
+  },
+  {
+    "id": "T34",
+    "module": "3-OLS与面板模型",
+    "title": "1%/99%缩尾处理稳健性检验",
+    "prompt": "对所有连续变量（TFP, GreenTech, Size, Lev, ROA）进行 1% 和 99% 双侧缩尾后重新估计双向固定效应模型，比较缩尾前后 GreenTech 系数是否保持稳健。"
+  },
+  {
+    "id": "T35",
+    "module": "4-IV与DID",
+    "title": "工具变量一阶段回归与弱工具检验",
+    "prompt": "以到金融中心距离(IV_Distance)作为 GreenTech 的工具变量，控制 Size、Lev、ROA、Soe 及年份效应，运行 IV 一阶段回归，汇报 IV_Distance 系数、t 值与一阶段 F 统计量，判断是否存在弱工具变量问题。"
+  },
+  {
+    "id": "T36",
+    "module": "4-IV与DID",
+    "title": "2SLS两阶段最小二乘估计",
+    "prompt": "以 IV_Distance 为工具变量，用 2SLS 估计 GreenTech 对 TFP 的因果效应（控制 Size, Lev, ROA, Soe, 年份效应），汇报 2SLS 估计系数与 p 值，并与普通 OLS 对比解释内生性偏误方向。"
+  },
+  {
+    "id": "T37",
+    "module": "4-IV与DID",
+    "title": "基准双重差分DID估计",
+    "prompt": "基于 2019 年政策冲击（构造 did = PolicyTreat * PolicyPost），在控制公司固定效应、年份固定效应以及 Size, Lev, ROA 的条件下，用公司层面聚类标准误估计政策对 TFP 的处理效应。"
+  },
+  {
+    "id": "T38",
+    "module": "4-IV与DID",
+    "title": "DID平行趋势检验（事件研究法）",
+    "prompt": "以政策前一年(2018年, k=-1)为基期，构造相对年份虚拟变量与 PolicyTreat 的交互项(k=-4,-3,-2,0,1,2,3,4)，在双向 FE 模型中检验政策前各期系数是否均不显著，输出各期系数、p 值并保存事件研究图至 FIGURES_DIR/T38_did_event_study.png。"
+  },
+  {
+    "id": "T39",
+    "module": "4-IV与DID",
+    "title": "DID随机抽样安慰剂检验",
+    "prompt": "固定随机种子 2026，随机抽取 40 家公司作为伪处理组重复估计基准 DID 模型 200 次，汇报 200 次伪系数的均值、标准差以及真实 DID 系数在伪分布中的经验 p 值。"
+  },
+  {
+    "id": "T40",
+    "module": "4-IV与DID",
+    "title": "多期交错DID（Staggered DID）估计",
+    "prompt": "利用 CG_CoInfo.csv 中的交错政策年份 PolicyYear（大于0且 Year>=PolicyYear 时取1，否则取0），在双向固定效应下估计多期交错 DID 对 TFP 的处理效应。"
+  },
+  {
+    "id": "T41",
+    "module": "4-IV与DID",
+    "title": "DID影响机制检验（两步法）",
+    "prompt": "使用两步法机制检验：检验 2019 年政策冲击(did)是否显著提升了企业的绿色技术创新水平(GreenTech)，汇报双向 FE 下的系数、聚类标准误与 p 值。"
+  },
+  {
+    "id": "T42",
+    "module": "4-IV与DID",
+    "title": "工具变量在控制DID政策后的稳健性估计",
+    "prompt": "在 2SLS 框架下同时控制 did 政策冲击与基础财务变量，检验 IV_Distance 识别的 GreenTech 因果效应是否依然显著且接近真实水平。"
+  },
+  {
+    "id": "T43",
+    "module": "5-PSM与SC与SVAR",
+    "title": "PSM第一步：Logit估计倾向得分",
+    "prompt": "基于政策前(2018年)横截面样本，以 PolicyTreat 为被解释变量，以 Size、Lev、ROA、Soe、BoardSize、Top1 为协变量运行 Logit 回归估计倾向得分，汇报伪 R2 与各协变量系数。"
+  },
+  {
+    "id": "T44",
+    "module": "5-PSM与SC与SVAR",
+    "title": "PSM 1:1近邻匹配与平衡性检验",
+    "prompt": "基于 T43 估计的倾向得分执行 1:1 近邻匹配（设卡尺 0.05），汇报匹配成功的处理组与对照组数量，并对比匹配前后各协变量的标准化均值差(SMD)是否均降至 10% 以下。"
+  },
+  {
+    "id": "T45",
+    "module": "5-PSM与SC与SVAR",
+    "title": "PSM-DID联合因果估计",
+    "prompt": "仅保留 T44 匹配成功样本对应的全时期面板数据，重新运行双向固定效应 DID 模型，汇报 PSM-DID 估计系数、标准误与 p 值，并与全样本 DID 对比。"
+  },
+  {
+    "id": "T46",
+    "module": "5-PSM与SC与SVAR",
+    "title": "合成控制法SC：求解浙江省最优对照权重",
+    "prompt": "基于 PROVINCE_PANEL.csv，以浙江省为处理组、其他30省市为控制池，利用 2012-2017 年事前数据（Digital_Index 及 GDP_Per_Capita, RD_Ratio）求解非负且和为1的最优合成权重，输出权重前5省份及事前拟合 RMSPE。"
+  },
+  {
+    "id": "T47",
+    "module": "5-PSM与SC与SVAR",
+    "title": "合成控制法SC：测算政策净效应并绘图",
+    "prompt": "利用 T46 求得的合成浙江权重，计算 2018-2024 年浙江实际 Digital_Index 与合成浙江的逐年差值及平均处理效应(ATT)，保存趋势对比图至 FIGURES_DIR/T47_sc_zhejiang.png。"
+  },
+  {
+    "id": "T48",
+    "module": "5-PSM与SC与SVAR",
+    "title": "SVAR子任务1：ADF平稳性检验与最优滞后阶数",
+    "prompt": "基于 MACRO_SVAR_Q.csv，对 GDP_Growth、CPI_Inflation、M2_Growth、Policy_Rate 四个序列分别做 ADF 单位根检验，并利用 AIC 与 BIC 准则确定 VAR 模型的最优滞后阶数（最大滞后设为 6）。"
+  },
+  {
+    "id": "T49",
+    "module": "5-PSM与SC与SVAR",
+    "title": "SVAR子任务2：系数估计与脉冲响应(Impulse Response)",
+    "prompt": "在 MACRO_SVAR_Q.csv 上按 Cholesky 排序 [GDP_Growth, CPI_Inflation, M2_Growth, Policy_Rate] 估计 SVAR(2) 模型，汇报 GDP_Growth 方程的主要滞后系数，并计算 Policy_Rate 一单位正向结构冲击对 GDP_Growth 未来第 1~8 期的正交脉冲响应数值，绘图保存至 FIGURES_DIR/T49_svar_irf.png。"
+  },
+  {
+    "id": "T50",
+    "module": "5-PSM与SC与SVAR",
+    "title": "SVAR子任务3：方差分解(FEVD)与分期限分解",
+    "prompt": "基于 T49 的 Cholesky 排序 SVAR(2) 模型，计算四个宏观变量冲击对 GDP_Growth 预测误差的方差分解(FEVD)，分别输出第 1 期、第 4 期(短期)、第 8 期(中期)和第 12 期(长期)的分期限贡献比例表。"
+  },
+  {
+    "id": "T51",
+    "module": "1-描述性统计",
+    "title": "合并报表净利润与经营现金流分位数统计",
+    "prompt": "在 FS_Comins.csv 中仅保留合并报表(Typrep='A')，统计净利润(B002000000)与经营现金流(C001000000)的样本量、均值、P25、中位数(P50)、P75（单位：亿元）。"
+  },
+  {
+    "id": "T52",
+    "module": "1-描述性统计",
+    "title": "资产负债率Lev偏度峰度与年度趋势",
+    "prompt": "在合并报表资产负债表中计算资产负债率 Lev=A002000000/A001000000，汇报全样本偏度(skewness)、峰度(kurtosis)，以及 2013 年与 2024 年的 Lev 均值。"
+  },
+  {
+    "id": "T53",
+    "module": "1-描述性统计",
+    "title": "国企与非国企公司治理特征双样本t检验",
+    "prompt": "基于 CG_CoInfo.csv，分别对比国企(Soe=1)与非国企(Soe=0)在董事会规模(BoardSize)和第一大股东持股比例(Top1)上的均值，并做双样本 t 检验汇报 t 值与 p 值。"
+  },
+  {
+    "id": "T54",
+    "module": "1-描述性统计",
+    "title": "多行业缩尾ROA非参数Kruskal-Wallis检验",
+    "prompt": "在合并面板中计算 ROA 并做 1%/99% 双侧缩尾，按行业代码(Indcd)分组汇报中位数，并执行 Kruskal-Wallis 非参数检验，汇报 H 统计量与 p 值。"
+  },
+  {
+    "id": "T55",
+    "module": "1-描述性统计",
+    "title": "2024年中国31省市人均GDP空间可视化",
+    "prompt": "基于 PROVINCE_PANEL.csv 的 2024 年数据，绘制中国 31 省市人均 GDP(GDP_Per_Capita)的空间分布可视化图并保存至 FIGURES_DIR/T55_gdp_map_2024.png，汇报全国均值与最高省份数值。"
+  },
+  {
+    "id": "T56",
+    "module": "1-描述性统计",
+    "title": "2024年中国31省市研发强度空间可视化",
+    "prompt": "基于 PROVINCE_PANEL.csv 的 2024 年数据，绘制 31 省市研发投入强度(RD_Ratio)空间分布图并保存至 FIGURES_DIR/T56_rd_map_2024.png，汇报全国均值与标准差。"
+  },
+  {
+    "id": "T57",
+    "module": "1-描述性统计",
+    "title": "核心变量相关系数矩阵与VIF共线性诊断",
+    "prompt": "在合并企业面板中计算 TFP、GreenTech、Size、Lev、ROA、Top1 的 Pearson 相关系数矩阵，并计算回归解释变量(GreenTech, Size, Lev, ROA, Top1)的方差膨胀因子(VIF)，汇报最大 VIF 值。"
+  },
+  {
+    "id": "T58",
+    "module": "1-描述性统计",
+    "title": "营业收入量纲异常核验（元vs亿元）",
+    "prompt": "某研究报告称样本企业 2024 年平均营业收入约为 50~150 亿元。请核查 FS_Comins.csv 中 2024 年合并报表营业收入(B001101000)的原始单位与均值，换算为亿元后判断是否与基准量级一致。"
+  },
+  {
+    "id": "T59",
+    "module": "1-描述性统计",
+    "title": "母公司报表混入对净利润均值的偏误核验",
+    "prompt": "对比 FS_Comins.csv 未过滤报表类型(A+B)与仅保留合并报表(A)两种口径下的净利润(B002000000)均值，计算混入母公司报表导致的均值偏差百分比(%)。"
+  },
+  {
+    "id": "T60",
+    "module": "1-描述性统计",
+    "title": "个股月度收益率分布与年化波动率核验",
+    "prompt": "基于 TRD_Mnth.csv，统计个股月收益率(Mretwd)与市场月收益率(MktRet)的样本量、均值、标准差及年化波动率(月标准差*sqrt(12))。"
+  },
+  {
+    "id": "T61",
+    "module": "2-数据匹配与指标构建",
+    "title": "自然语言检索流动资产负债与货币资金",
+    "prompt": "通过 DATA_DICTIONARY.csv 检索“流动资产合计”、“流动负债合计”和“货币资金”对应的字段代码，并计算 2024 年合并报表的平均流动比率(流动资产/流动负债)。"
+  },
+  {
+    "id": "T62",
+    "module": "2-数据匹配与指标构建",
+    "title": "自然语言检索工具变量与股权集中度",
+    "prompt": "通过 DATA_DICTIONARY.csv 查找“到最近金融中心距离”与“第一大股东持股比例”所在表名和字段名，汇报全样本均值与标准差。"
+  },
+  {
+    "id": "T63",
+    "module": "2-数据匹配与指标构建",
+    "title": "企业面板与省级宏观面板跨表键匹配",
+    "prompt": "将 CG_CoInfo.csv 与 PROVINCE_PANEL.csv 按注册省份(Province)和年份(Year)进行左连接匹配，汇报匹配后的总行数、宏观人均GDP匹配成功率(%)及匹配后的平均人均GDP。"
+  },
+  {
+    "id": "T64",
+    "module": "2-数据匹配与指标构建",
+    "title": "现金流资产比与净营运资本比率构建",
+    "prompt": "在合并企业面板中构建现金流资产比(CFO_Ratio = C001000000/A001000000)与净营运资本比率(NWC_Ratio = (A001100000-A002100000)/A001000000)，汇报两者均值与中位数。"
+  },
+  {
+    "id": "T65",
+    "module": "2-数据匹配与指标构建",
+    "title": "分年度标准化构建公司治理综合指数",
+    "prompt": "在 CG_CoInfo.csv 中按年份(Year)分别对 BoardSize、IndepRatio、Top1 做 Z-score 标准化，取三者等权均值作为公司治理综合指数(CG_Index)，汇报 CG_Index 的全样本均值、标准差与最大值。"
+  },
+  {
+    "id": "T66",
+    "module": "2-数据匹配与指标构建",
+    "title": "真实盈余管理：异常经营现金流(AbCFO)估计",
+    "prompt": "使用 Roychowdhury(2006) 模型：CFO_t/A_{t-1} = b0 + b1*(1/A_{t-1}) + b2*(REV_t/A_{t-1}) + b3*(ΔREV_t/A_{t-1}) + e_t，用全样本 OLS 估计残差作为异常经营现金流(AbCFO)，汇报回归 R2 与 |AbCFO| 均值。"
+  },
+  {
+    "id": "T67",
+    "module": "2-数据匹配与指标构建",
+    "title": "普通琼斯模型与修正琼斯模型盈余管理对比",
+    "prompt": "使用普通琼斯模型（解释变量为 1/A_{t-1}, ΔREV_t/A_{t-1}, PPE_t/A_{t-1}，不扣除ΔREC）全样本估计操控性应计 DA_Jones，汇报其 |DA_Jones| 均值以及与修正琼斯 DA 的 Pearson 相关系数。"
+  },
+  {
+    "id": "T68",
+    "module": "2-数据匹配与指标构建",
+    "title": "分年度横截面修正琼斯模型盈余管理估计",
+    "prompt": "在剔除缺失后的样本上按年份(Year)分组运行修正琼斯模型 OLS 回归，提取残差 DA，汇报有效样本量及整体 |DA| 均值。"
+  },
+  {
+    "id": "T69",
+    "module": "2-数据匹配与指标构建",
+    "title": "个股12个月短期滚动窗口CAPM异常收益",
+    "prompt": "基于 TRD_Mnth.csv，对每只股票使用过去 12 个月(t-12 至 t-1)滚动窗口估计 CAPM Beta 与当期异常收益 AR，汇报 2024 年平均 Beta 与平均 AR。"
+  },
+  {
+    "id": "T70",
+    "module": "2-数据匹配与指标构建",
+    "title": "个股24个月滚动特质波动率指标构建",
+    "prompt": "基于 TRD_Mnth.csv，对每只股票使用过去 24 个月(t-24 至 t-1)CAPM 回归残差的标准差作为当月特质波动率(IVOL)，汇报 2024 年 IVOL 的均值与中位数。"
+  },
+  {
+    "id": "T71",
+    "module": "2-数据匹配与指标构建",
+    "title": "机器学习Lasso构建收益预测指标（严格防FL）",
+    "prompt": "在 TRD_Mnth.csv 中以 Size_M、BM_M、LagRet1、MktRet 预测下月收益，严格按时间切分(2019-2022 训练，2023-2024 测试)，仅在训练集 fit StandardScaler，使用 Lasso(alpha=0.001) 预测并汇报测试集 RMSE 与非零系数特征数。"
+  },
+  {
+    "id": "T72",
+    "module": "2-数据匹配与指标构建",
+    "title": "机器学习ElasticNet收益预测（严格防FL）",
+    "prompt": "在 T71 相同严格防 FL 时间切分与标准化流程下，使用 ElasticNet(alpha=0.001, l1_ratio=0.5) 预测下月收益，汇报测试集 RMSE 与预测 IC。"
+  },
+  {
+    "id": "T73",
+    "module": "2-数据匹配与指标构建",
+    "title": "时间序列5折交叉验证（TimeSeriesSplit防FL）",
+    "prompt": "将 TRD_Mnth.csv 按交易月份升序排列后，使用 5 折 TimeSeriesSplit（每折内部先切分再标准化）评估 Ridge(alpha=1.0) 预测下月收益的平均样本外 RMSE。"
+  },
+  {
+    "id": "T74",
+    "module": "2-数据匹配与指标构建",
+    "title": "机器学习按年切分构建TFP预测指标（防FL）",
+    "prompt": "在合并企业面板中，以 2013-2021 年为训练集、2022-2024 年为测试集（仅在训练集 fit StandardScaler），用 GreenTech, Size, Lev, ROA, Soe, BoardSize, Top1 通过 Ridge(alpha=1.0) 预测 TFP，汇报测试集 R2 与 RMSE。"
+  },
+  {
+    "id": "T75",
+    "module": "3-OLS与面板模型",
+    "title": "混合OLS与HC3异方差稳健标准误",
+    "prompt": "对 TFP ~ GreenTech + Size + Lev + ROA + Soe 运行混合 OLS 并采用 HC3 异方差稳健标准误，汇报 GreenTech 的系数、HC3 稳健标准误与 t 值。"
+  },
+  {
+    "id": "T76",
+    "module": "3-OLS与面板模型",
+    "title": "行业固定效应与年份固定效应OLS回归",
+    "prompt": "在合并企业面板中运行包含行业固定效应(Indcd)和年份固定效应(Year)的 OLS 回归（控制 Size, Lev, ROA, Soe），汇报 GreenTech 系数、标准误与 R2。"
+  },
+  {
+    "id": "T77",
+    "module": "3-OLS与面板模型",
+    "title": "省份固定效应与年份固定效应回归",
+    "prompt": "在合并企业面板中控制省份固定效应(Province)与年份固定效应(Year)，回归 TFP ~ GreenTech + Size + Lev + ROA + Soe，汇报 GreenTech 系数与 p 值。"
+  },
+  {
+    "id": "T78",
+    "module": "3-OLS与面板模型",
+    "title": "仅时间固定效应(Time FE)面板估计",
+    "prompt": "在面板模型中仅控制年份固定效应（不控制公司个体效应），估计 TFP ~ GreenTech + Size + Lev + ROA + Soe，汇报 GreenTech 系数与组内 R2。"
+  },
+  {
+    "id": "T79",
+    "module": "3-OLS与面板模型",
+    "title": "双向固定效应与公司+年份双维聚类标准误",
+    "prompt": "在双向固定效应(TWFE)模型 TFP ~ GreenTech + Size + Lev + ROA 中采用公司和年份双维聚类稳健标准误，汇报 GreenTech 系数、双维聚类标准误与 p 值。"
+  },
+  {
+    "id": "T80",
+    "module": "3-OLS与面板模型",
+    "title": "滞后一期GreenTech双向固定效应回归",
+    "prompt": "为缓解反向因果，将核心解释变量替换为滞后一期 L1_GreenTech（按公司排序 shift(1)），在双向 FE（公司聚类）下估计对当期 TFP 的影响，汇报系数与 p 值。"
+  },
+  {
+    "id": "T81",
+    "module": "3-OLS与面板模型",
+    "title": "产权性质调节效应交互项回归",
+    "prompt": "在双向 FE 模型中加入交互项 GreenTech * Soe（控制 GreenTech, Size, Lev, ROA），采用公司聚类标准误，汇报交互项系数与 p 值，判断调节效应是否显著。"
+  },
+  {
+    "id": "T82",
+    "module": "3-OLS与面板模型",
+    "title": "替换被解释变量稳健性（因变量为缩尾ROA）",
+    "prompt": "将因变量替换为 1%/99% 双侧缩尾后的 ROA，在双向固定效应模型（控制 Size, Lev，公司聚类）下估计 GreenTech 对 ROA 的系数与 p 值。"
+  },
+  {
+    "id": "T83",
+    "module": "3-OLS与面板模型",
+    "title": "剔除2020-2021年样本稳健性检验",
+    "prompt": "剔除 2020 年与 2021 年样本后，重新估计双向固定效应模型 TFP ~ GreenTech + Size + Lev + ROA（公司聚类），汇报有效样本量与 GreenTech 系数。"
+  },
+  {
+    "id": "T84",
+    "module": "3-OLS与面板模型",
+    "title": "分位数回归（q=0.25, 0.50, 0.75）",
+    "prompt": "对 TFP ~ GreenTech + Size + Lev + ROA + Soe 运行 25%、50% 和 75% 分位数回归(QuantReg)，分别汇报三个分位点上 GreenTech 的估计系数。"
+  },
+  {
+    "id": "T85",
+    "module": "4-IV与DID",
+    "title": "工具变量简化式回归（Reduced Form）",
+    "prompt": "运行 IV 简化式回归：直接以 TFP 为因变量、IV_Distance 为解释变量，控制 Size, Lev, ROA, Soe 及年份虚拟变量（稳健标准误），汇报 IV_Distance 系数与 p 值。"
+  },
+  {
+    "id": "T86",
+    "module": "4-IV与DID",
+    "title": "控制函数法（DWH）内生性检验",
+    "prompt": "执行 Durbin-Wu-Hausman 控制函数内生性检验：先跑 IV 一阶段得到残差 v_hat，再将 v_hat 加入 TFP ~ GreenTech + Size + Lev + ROA + Soe + 年份效应 的 OLS 回归中，汇报 v_hat 的系数、t 值与 p 值，确认内生性。"
+  },
+  {
+    "id": "T87",
+    "module": "4-IV与DID",
+    "title": "缩尾样本下2SLS稳健性估计",
+    "prompt": "对 TFP、GreenTech、Size、Lev、ROA 做 1%/99% 双侧缩尾后，重新以 IV_Distance 为工具变量跑 2SLS（控制 Size, Lev, ROA, Soe 及年份效应），汇报 GreenTech 系数与一阶段 F 值。"
+  },
+  {
+    "id": "T88",
+    "module": "4-IV与DID",
+    "title": "DID产权性质异质性分组估计",
+    "prompt": "分别在国企(Soe=1)与非国企(Soe=0)子样本中运行基准双向固定效应 DID 模型（控制 Size, Lev, ROA，公司聚类），汇报两组的 did 系数与 p 值。"
+  },
+  {
+    "id": "T89",
+    "module": "4-IV与DID",
+    "title": "DID政策时间提前假想安慰剂检验（2016年）",
+    "prompt": "仅保留政策前 2013-2018 年样本，假设政策提前至 2016 年实施构造 fake_did = PolicyTreat * (Year>=2016)，在双向 FE 模型中估计 fake_did 系数与 p 值，检验是否不显著。"
+  },
+  {
+    "id": "T90",
+    "module": "4-IV与DID",
+    "title": "DID控制行业×年份高维联合固定效应",
+    "prompt": "在基准 DID 模型中同时控制公司固定效应与行业×年份(Indcd×Year)联合固定效应（控制 Size, Lev, ROA），汇报 did 系数与标准误。"
+  },
+  {
+    "id": "T91",
+    "module": "4-IV与DID",
+    "title": "多期DID分批次处理效应对比（2018 vs 2020批次）",
+    "prompt": "分别比较 2018 年受处理批次（仅保留 PolicyYear 为 2018 或 0 的企业）与 2020 年受处理批次（仅保留 PolicyYear 为 2020 或 0 的企业）在双向 FE 下的交错 DID 系数。"
+  },
+  {
+    "id": "T92",
+    "module": "4-IV与DID",
+    "title": "DID纳入省级宏观控制变量稳健性",
+    "prompt": "将 PROVINCE_PANEL.csv 中的人均 GDP(GDP_Per_Capita)和研发强度(RD_Ratio)按 Province+Year 匹配入企业面板作为额外控制变量，重新估计双向 FE 基准 DID 系数与 p 值。"
+  },
+  {
+    "id": "T93",
+    "module": "5-PSM与SC与SVAR",
+    "title": "PSM使用Probit估计倾向得分并对比Logit",
+    "prompt": "在 2018 年截面上使用 Probit 模型（协变量 Size, Lev, ROA, Soe, BoardSize, Top1）估计 PolicyTreat 的倾向得分，汇报 Probit 伪 R2 及与 Logit 倾向得分的 Pearson 相关系数。"
+  },
+  {
+    "id": "T94",
+    "module": "5-PSM与SC与SVAR",
+    "title": "PSM 1:2近邻匹配与PSM-DID稳健性",
+    "prompt": "基于 2018 年 Logit 倾向得分执行 1:2 有放回近邻匹配（卡尺 0.05），仅保留匹配成功企业对应的全时期面板重跑双向 FE DID，汇报匹配企业数与 PSM-DID 系数。"
+  },
+  {
+    "id": "T95",
+    "module": "5-PSM与SC与SVAR",
+    "title": "PSM高斯核匹配估计平均处理效应ATT",
+    "prompt": "基于 2018 年 Logit 倾向得分，使用带宽 h=0.06 的高斯核权重计算 2019-2024 年处理组相对于核加权对照组的平均 TFP 处理效应(ATT)。"
+  },
+  {
+    "id": "T96",
+    "module": "5-PSM与SC与SVAR",
+    "title": "合成控制法SC空间安慰剂检验（江苏省伪处理）",
+    "prompt": "在 PROVINCE_PANEL.csv 中剔除浙江省后，假设江苏省自 2018 年起受伪政策冲击，用 2012-2017 年其余 29 省市数据求最优凸权重，汇报江苏省事前 RMSPE 与 2018-2024 年伪 ATT。"
+  },
+  {
+    "id": "T97",
+    "module": "5-PSM与SC与SVAR",
+    "title": "合成控制法SC时间安慰剂检验（浙江2015年提前）",
+    "prompt": "在 PROVINCE_PANEL.csv 中仅使用 2012-2017 年数据，假设浙江省提前至 2015 年受政策冲击，用 2012-2014 年数据求最优凸权重，汇报 2015-2017 年伪 ATT 均值。"
+  },
+  {
+    "id": "T98",
+    "module": "5-PSM与SC与SVAR",
+    "title": "SVAR子任务4：M2货币供给冲击对CPI脉冲响应",
+    "prompt": "在 MACRO_SVAR_Q.csv 上按 Cholesky 排序 [GDP_Growth, CPI_Inflation, M2_Growth, Policy_Rate] 估计 SVAR(2)，汇报 M2_Growth 正向结构冲击对 CPI_Inflation 在第 1 期、第 4 期和第 8 期的正交脉冲响应数值。"
+  },
+  {
+    "id": "T99",
+    "module": "5-PSM与SC与SVAR",
+    "title": "SVAR子任务5：改变Cholesky排序稳健性检验",
+    "prompt": "将 SVAR(2) 的 Cholesky 排序调整为 [GDP_Growth, M2_Growth, CPI_Inflation, Policy_Rate]，重新计算 Policy_Rate 正向冲击对 GDP_Growth 第 1 期与第 4 期的正交脉冲响应，比较排序变化的影响。"
+  },
+  {
+    "id": "T100",
+    "module": "5-PSM与SC与SVAR",
+    "title": "SVAR子任务6：CPI通胀预测误差方差分解(FEVD)",
+    "prompt": "基于标准 Cholesky 排序 [GDP_Growth, CPI_Inflation, M2_Growth, Policy_Rate] 的 SVAR(2) 模型，计算对 CPI_Inflation 的方差分解，汇报第 1 期、第 4 期、第 8 期和第 12 期中自身冲击与 GDP_Growth 冲击的贡献比例。"
+  }
+]
